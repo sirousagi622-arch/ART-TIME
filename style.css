@@ -1,0 +1,225 @@
+@charset "UTF-8";
+
+html {
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    position: fixed;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 2rem;
+    z-index: 1;
+    color: white;
+    background-color: rgb(32, 23, 66);
+    padding: 1rem;
+}
+
+nav ul{
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+}
+
+
+
+/* ハンバーガー */
+#menu-toggle { display: none; }
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    margin-left: auto;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 4px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.top-bg {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.top-bg video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    left: 50%;
+    object-fit: cover;
+    transform: translateY(-50%) translateX(-50%);
+}
+
+h1 {
+    font-size: 4rem;
+    text-align: center;
+    color: lightblue;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(20px); /* 元の中央寄せを残す */
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+.about {
+    height: 100vh;
+    text-align: center;
+    padding: 20px;
+    scroll-margin-top: 30px;
+    background-image: url(./images/ふで.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   
+}
+
+.movie {
+    scroll-margin-top: 80px;
+    padding-top: 20px;
+    padding-bottom: 0;
+}
+
+.movie h2 {
+    font-size: 4rem;
+    text-align: center;
+    background-image: url(./images/ネーム.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.introduction {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    padding: 20px;
+    margin: 20px;
+    gap: 20px;
+}
+
+.introduction video {
+    width: 100%;
+}
+
+.introduction h3 {
+    font-size: 2rem;
+    border-bottom: 1px solid black;
+}
+
+p {
+    padding: 10px 0;
+}
+
+.link {
+    scroll-margin-top: 80px;
+    padding-top: 20px;
+    padding-bottom: 0;
+    text-align: center;
+}
+
+.link h2 {
+    font-size: 4rem;
+    background-image: url(./images/ネーム.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.link p {
+    font-size: 3rem;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+.link h3 {
+    font-size: 2rem;
+    border-bottom: 1px solid black;
+    margin: 30px 50px;
+}
+
+footer {
+    text-align: center;
+    align-items: center;
+    width: 100%;
+    color: white;
+    background-color: rgb(32, 23, 66);
+    padding: 1rem;
+}
+
+/* アニメーション */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+    }
+}
+
+
+/* レスポンシブ */
+@media(max-width: 800px) {
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        .link p {
+            font-size: 2rem;
+            text-decoration: underline;
+        }
+
+        .introduction {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+                /* 2つの要素を入れ替え */
+        .introduction > *:first-child {
+            order: 2; /* 動画側（最初の要素）を後ろに */
+        }
+
+        .introduction > *:last-child {
+            order: 1; /* 文字側（2番目の要素）を前に */
+        }
+
+        nav ul {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: rgba(32,23,66,0.95);
+            padding: 1rem;
+            width: 200px;
+            gap: 10px;
+        }
+
+        #menu-toggle:checked + .hamburger + nav ul {
+            display: flex;
+        }
+
+        .hamburger {
+            display: flex;
+        }
+}

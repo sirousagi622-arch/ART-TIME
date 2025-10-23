@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coffeeサイトです。">
+    <link rel="icon" href="./images/dog.ico">
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>art time</title>
+</head>
+<body>
+    <div class="top-bg">
+        <header>
+            <a href="index.html"><p>ART TIME</p></a>
+
+              <!-- チェックボックスで開閉 -->
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+            <nav>
+                <ul>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#movie">MOVIE</a></li>
+                    <li><a href="#link">LINK</a></li>
+                </ul>
+            </nav>
+
+        </header>
+        <video src="./video/digest.mp4" autoplay muted loop></video>
+        <h1>Immersive Museum</h1>
+    </div>
+    
+    <main style="height: 300vh;">
+        <div class="about" id="about">
+            <h2>没入型アート体験で癒される</h2>
+            <p>～イマーシブミュージアムとは～<br>
+                名画を映像と音響で巨大空間に再現し、壁面や床面全体に投影される没入型の映像体験を提供するアート展覧会です。<br>
+                参加者は絵画の世界に全身で入り込んだような感覚を味わうことができ<br>
+                従来の「鑑賞する」アートから「体感する」アートへの進化を体感できます。</p>
+        </div>
+
+        <div class="movie" id="movie">
+        <h2>Movie</h2>
+        </div>
+        <div class="introduction">
+            <video src="./video/ima.mp4" autoplay muted loop controls></video>
+            <div>
+                <h3>没入体験映像</h3>
+                <p>私が実際に体験したアート体験の紹介映像です。<br>
+                    絵画の中へ溶け込む体験をお楽しみください。</p>
+            </div>
+        </div>
+
+        <div class="link" id="link">
+        <h2>LINK</h2>
+        <h3>Immersive Museum<br>公式サイト</h3>
+        <p><a href="https://immersive-museum.jp/tokyo/" target="_blank">Immersive Museum TOKYO 2025</a></p>
+        <p><a href="https://immersive-museum-osaka.jp/" target="_blank">Immersive Museum OSAKA 2025</a></p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy;art time</p>
+    </footer>
+</body>
+</html>
